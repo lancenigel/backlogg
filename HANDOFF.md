@@ -14,15 +14,14 @@ Build backlogg, a video game backlog that answers "what do I play next?".
 ## In progress (exact state, branch, failing tests)
 
 Nothing half-finished. `dev` is promoted to `demo`; format check, lint, 33 tests,
-type check and build pass. `main` still holds only the scaffold. Nothing from this
-session's branches has been pushed.
+type check and build pass. `main` still holds only the scaffold. `main`, `demo` and
+`dev` are pushed to origin; `feat/*` and `prototype/main-screen` are local only.
 
 ## Next steps (ordered)
 
 1. Try `demo` with a real library and note what is awkward.
-2. Push `main`, `demo` and `dev` to origin once approved.
-3. Release: promote `demo` to `main` once approved.
-4. Milestone 3: game database search (IGDB needs Twitch developer credentials), then
+2. Release: promote `demo` to `main` once approved.
+3. Milestone 3: game database search (IGDB needs Twitch developer credentials), then
    Steam import (needs a Steam Web API key). Both need a server route; keys go in
    `.env.local`.
 

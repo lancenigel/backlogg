@@ -9,21 +9,22 @@ Build backlogg, a video game backlog that answers "what do I play next?".
 - Next.js + TypeScript + Tailwind scaffold with lint, format and test tooling
 - Spec (docs/SPEC.md), UI plan (docs/UI-PLAN.md), branching (ADR 0002)
 - Main-screen prototype; verdict: A's pick screen plus B's table as a Library page
-- Milestone 1 (`feat/library`) and Milestone 2 (`feat/pick`), merged into `dev`
+- Milestones 1 and 2, including editing and deleting games
 
 ## In progress (exact state, branch, failing tests)
 
-Nothing half-finished. On `dev`, format check, lint, 25 tests, type check and build
-pass. `demo` and `main` do not have the new features yet. Nothing from this session's
-branches has been pushed.
+Nothing half-finished. `dev` is promoted to `demo`; format check, lint, 33 tests,
+type check and build pass. `main` still holds only the scaffold. Nothing from this
+session's branches has been pushed.
 
 ## Next steps (ordered)
 
-1. Try `dev`; if it is good, promote it to `demo`.
-2. Add a way to delete a game and to edit its title and hours (not in the spec yet).
-3. Push `main`, `demo` and `dev` to origin once approved.
-4. Milestone 3: game database search, then Steam import (both need API keys and a
-   server route).
+1. Try `demo` with a real library and note what is awkward.
+2. Push `main`, `demo` and `dev` to origin once approved.
+3. Release: promote `demo` to `main` once approved.
+4. Milestone 3: game database search (IGDB needs Twitch developer credentials), then
+   Steam import (needs a Steam Web API key). Both need a server route; keys go in
+   `.env.local`.
 
 ## Gotchas
 

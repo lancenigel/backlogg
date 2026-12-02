@@ -2,22 +2,22 @@
 
 ## Goal
 
-Build backlogg. The product definition is still TBD (see docs/SPEC.md).
+Build backlogg, a video game backlog that answers "what do I play next?".
 
 ## Done
 
 - Next.js + TypeScript + Tailwind scaffold with lint, format and test tooling
-- Placeholder home page and one smoke test
-- Agent setup: AGENTS.md, .claude settings, agents and commands
+- Spec (docs/SPEC.md), UI plan (docs/UI-PLAN.md), branching (ADR 0002)
 
 ## In progress (exact state, branch, failing tests)
 
-Spec interview not finished. Branch `main`.
+Main-screen prototype on `prototype/main-screen`. No layout chosen yet.
 
 ## Next steps (ordered)
 
-1. Finish the spec interview and fill docs/SPEC.md.
-2. Update the description in AGENTS.md and README.md.
+1. Compare the three variants and record the verdict in docs/UI-PLAN.md on `dev`.
+2. Rebuild the winner with tests on a `feat/` branch from `dev` (Milestone 1).
+3. Milestone 2: tags, "Pick for me", "Not tonight".
 
 ## Gotchas
 
@@ -26,9 +26,9 @@ Spec interview not finished. Branch `main`.
   crashes, pin `eslint` to ^9.
 - `next dev` rewrites the marked blocks in AGENTS.md; commit them as they are.
 - pnpm is provided by Corepack (`corepack enable pnpm`).
+- `cacheComponents` is on: client code using `useSearchParams` needs `<Suspense>`.
 
 ## Key files
 
+- `docs/SPEC.md`, `docs/UI-PLAN.md`, `docs/decisions/`
 - `src/app/page.tsx`, `src/app/page.test.tsx`
-- `vitest.config.mts`, `eslint.config.mjs`
-- `docs/SPEC.md`, `docs/decisions/0001-stack.md`

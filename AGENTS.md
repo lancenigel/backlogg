@@ -1,5 +1,6 @@
 # backlogg
-Description TBD (set during the spec interview; see docs/SPEC.md).
+A video game backlog that answers "what do I play next?" from your time and mood.
+Spec: docs/SPEC.md. UI plan: docs/UI-PLAN.md.
 
 ## Stack
 Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, ESLint, Prettier,
@@ -20,6 +21,10 @@ Vitest + React Testing Library. Package manager: pnpm. Node >= 22.22.2.
 - Read HANDOFF.md at the start of every session; update it at the end.
 - Record non-obvious decisions in docs/decisions/.
 - If Memorix is available: at session end also call memorix_session_end with the HANDOFF.md content.
+
+## Branches (see docs/decisions/0002-branching.md)
+- `main` (production) ← `demo` (showcase) ← `dev` (integration).
+- Work on `feat/*` or `fix/*` from `dev`. `prototype/*` is throwaway; never merge it.
 
 ## Conventions
 - Routes live in `src/app/`; import from `src/` with the `@/` alias.

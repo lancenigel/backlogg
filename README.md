@@ -1,6 +1,9 @@
 # backlogg
 
-Description TBD.
+A video game backlog that answers "what do I play next?" based on the time and mood
+you have. See [the spec](docs/SPEC.md).
+
+Branches: `main` (production), `demo` (showcase), `dev` (integration).
 
 ## Setup
 

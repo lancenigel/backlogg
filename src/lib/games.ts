@@ -29,7 +29,7 @@ export function addGame(
   return [
     ...games,
     {
-      id: games.reduce((max, game) => Math.max(max, game.id), 0) + 1,
+      id: nextId(games),
       title,
       hours: input.hours,
       session: DEFAULT_SESSION,
@@ -45,6 +45,22 @@ export function updateGame(
   patch: Partial<Omit<Game, "id">>,
 ): Game[] {
   return games.map((game) => (game.id === id ? { ...game, ...patch } : game));
+}
+
+/** Changes a game's title and hours. Invalid input leaves the library as it is. */
+export function editGame(
+  games: Game[],
+  id: number,
+  input: { title: string; hours: number },
+): Game[] {
+  const title = input.title.trim();
+  if (!title || !isPositive(input.hours)) return games;
+
+  return updateGame(games, id, { title, hours: input.hours });
+}
+
+export function removeGame(games: Game[], id: number): Game[] {
+  return games.filter((game) => game.id !== id);
 }
 
 export function listGames(
@@ -94,6 +110,14 @@ export function parseLibrary(text: string): Game[] {
     throw new Error("Some games in this file share the same id.");
   }
   return games;
+}
+
+/**
+ * Time-based so that a deleted game's id is not handed to the next new game,
+ * which would otherwise inherit anything still remembered about the old one.
+ */
+function nextId(games: Game[]): number {
+  return games.reduce((id, game) => Math.max(id, game.id + 1), Date.now());
 }
 
 function isObject(value: unknown): value is Record<string, unknown> {

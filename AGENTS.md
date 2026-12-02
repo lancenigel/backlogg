@@ -28,6 +28,7 @@ Vitest + React Testing Library. Package manager: pnpm. Node >= 22.22.2.
 
 ## Conventions
 - Routes live in `src/app/`; import from `src/` with the `@/` alias.
+- UI in `src/components/`; game logic and browser storage in `src/lib/`.
 - Tests sit next to the code as `*.test.ts(x)`. Vitest can't render async Server Components.
 - Components are PascalCase; Server Components by default, `"use client"` only when needed.
 - Style with Tailwind utilities; global styles stay in `src/app/globals.css`.

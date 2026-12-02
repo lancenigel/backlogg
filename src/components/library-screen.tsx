@@ -1,16 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import {
-  listGames,
-  type SortKey,
-  type Status,
-  STATUSES,
-  updateGame,
-} from "@/lib/games";
-import { updateLibrary, useLibrary } from "@/lib/library-store";
+import { listGames, type SortKey, type Status, STATUSES } from "@/lib/games";
+import { useLibrary } from "@/lib/library-store";
 import { AddGameForm } from "./add-game-form";
 import { LibraryFileButtons } from "./library-file-buttons";
+import { LibraryRow } from "./library-row";
 import { field } from "./styles";
 
 export function LibraryScreen() {
@@ -79,33 +74,7 @@ export function LibraryScreen() {
         ) : (
           <ul className="divide-y divide-zinc-200 dark:divide-zinc-800">
             {rows.map((game) => (
-              <li
-                key={game.id}
-                className="flex items-center gap-3 py-2 text-sm"
-              >
-                <span className="min-w-0 flex-1 font-medium wrap-break-word">
-                  {game.title}
-                </span>
-                <span className="text-zinc-500 tabular-nums">
-                  {game.hours} h
-                </span>
-                <select
-                  value={game.status}
-                  aria-label={`Status of ${game.title}`}
-                  onChange={(event) =>
-                    updateLibrary((all) =>
-                      updateGame(all, game.id, {
-                        status: event.target.value as Status,
-                      }),
-                    )
-                  }
-                  className={`${field} py-1`}
-                >
-                  {STATUSES.map((option) => (
-                    <option key={option}>{option}</option>
-                  ))}
-                </select>
-              </li>
+              <LibraryRow key={game.id} game={game} />
             ))}
           </ul>
         )}

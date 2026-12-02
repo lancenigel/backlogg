@@ -8,24 +8,22 @@ Build backlogg, a video game backlog that answers "what do I play next?".
 
 - Next.js + TypeScript + Tailwind scaffold with lint, format and test tooling
 - Spec (docs/SPEC.md), UI plan (docs/UI-PLAN.md), branching (ADR 0002)
+- Main-screen prototype; verdict: A's pick screen plus B's table as a Library page
+- Milestone 1 (`feat/library`) and Milestone 2 (`feat/pick`), merged into `dev`
 
 ## In progress (exact state, branch, failing tests)
 
-Main-screen prototype committed on `prototype/main-screen`; format check, lint, test,
-type check and build passed there. No layout chosen yet. Nothing from this session's
+Nothing half-finished. On `dev`, format check, lint, 25 tests, type check and build
+pass. `demo` and `main` do not have the new features yet. Nothing from this session's
 branches has been pushed.
-
-To view: `git switch prototype/main-screen && pnpm run dev`, then open
-`/?variant=A`, `B` or `C`. Data is sample data and resets on reload.
-
-Observed at phone width: A shows the top pick right away; B puts picks below the
-table; C stacks columns, so highlighted picks can sit far down the page.
 
 ## Next steps (ordered)
 
-1. Compare the three variants and record the verdict in docs/UI-PLAN.md on `dev`.
-2. Rebuild the winner with tests on a `feat/` branch from `dev` (Milestone 1).
-3. Milestone 2: tags, "Pick for me", "Not tonight".
+1. Try `dev`; if it is good, promote it to `demo`.
+2. Add a way to delete a game and to edit its title and hours (not in the spec yet).
+3. Push `main`, `demo` and `dev` to origin once approved.
+4. Milestone 3: game database search, then Steam import (both need API keys and a
+   server route).
 
 ## Gotchas
 
@@ -35,8 +33,13 @@ table; C stacks columns, so highlighted picks can sit far down the page.
 - `next dev` rewrites the marked blocks in AGENTS.md; commit them as they are.
 - pnpm is provided by Corepack (`corepack enable pnpm`).
 - `cacheComponents` is on: client code using `useSearchParams` needs `<Suspense>`.
+- Games live in `localStorage`; "Not tonight" is kept in memory and resets on reload.
+- New games have no mood, so they only appear under "Any" until tagged.
+- `cacheComponents` keeps the previous page hidden in the DOM after navigation; scope
+  browser-test selectors to visible elements.
 
 ## Key files
 
 - `docs/SPEC.md`, `docs/UI-PLAN.md`, `docs/decisions/`
-- `src/app/page.tsx`, `src/app/page.test.tsx`
+- `src/lib/games.ts`, `src/lib/pick.ts`, `src/lib/library-store.ts`
+- `src/components/pick-screen.tsx`, `src/components/library-screen.tsx`

@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { expect, test } from "vitest";
+import { parseLibrary } from "@/lib/games";
 import { RECOVERY_KEY, STORAGE_KEY } from "@/lib/library-store";
 import LibraryPage from "./page";
 
@@ -47,4 +48,18 @@ test("keeps a copy of unreadable saved data before overwriting it", () => {
 
   expect(window.localStorage.getItem(RECOVERY_KEY)).toBe("broken");
   expect(screen.getByText("Celeste")).toBeDefined();
+});
+
+test("saves mood and sitting length tags", () => {
+  render(<LibraryPage />);
+  add("Celeste", "8");
+
+  fireEvent.click(screen.getByLabelText("story"));
+  fireEvent.change(screen.getByLabelText("Shortest sitting for Celeste"), {
+    target: { value: "30" },
+  });
+
+  expect(
+    parseLibrary(window.localStorage.getItem(STORAGE_KEY)!)[0],
+  ).toMatchObject({ moods: ["story"], session: 30 });
 });

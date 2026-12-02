@@ -1,13 +1,15 @@
 import {
+  editGame,
   type Game,
   MOODS,
+  removeGame,
   type Status,
   STATUSES,
   updateGame,
 } from "@/lib/games";
 import { updateLibrary } from "@/lib/library-store";
 import { TIMES } from "@/lib/pick";
-import { field } from "./styles";
+import { field, quiet } from "./styles";
 
 function change(id: number, patch: Partial<Omit<Game, "id">>) {
   updateLibrary((games) => updateGame(games, id, patch));
@@ -41,7 +43,7 @@ export function LibraryRow({ game }: { game: Game }) {
       <details>
         <summary className="cursor-pointer text-zinc-500">
           {game.moods.length > 0 ? game.moods.join(", ") : "No mood yet"} ·{" "}
-          {game.session} min sitting
+          {game.session} min sitting · Edit
         </summary>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 py-2">
           <fieldset className="flex flex-wrap gap-3 capitalize">
@@ -83,7 +85,64 @@ export function LibraryRow({ game }: { game: Game }) {
             </select>
           </label>
         </div>
+        <div className="flex flex-col items-start gap-2 pb-2">
+          <EditDetails
+            // Remounts when the saved values change, e.g. after an import.
+            key={`${game.title}/${game.hours}`}
+            game={game}
+          />
+          <button
+            type="button"
+            aria-label={`Delete ${game.title}`}
+            className={`${quiet} text-red-600`}
+            onClick={() => {
+              if (window.confirm(`Delete ${game.title} from your library?`)) {
+                updateLibrary((games) => removeGame(games, game.id));
+              }
+            }}
+          >
+            Delete
+          </button>
+        </div>
       </details>
     </li>
+  );
+}
+
+function EditDetails({ game }: { game: Game }) {
+  return (
+    <form
+      className="flex w-full flex-wrap gap-2"
+      onSubmit={(event) => {
+        event.preventDefault();
+        const data = new FormData(event.currentTarget);
+        updateLibrary((games) =>
+          editGame(games, game.id, {
+            title: String(data.get("title")),
+            hours: Number(data.get("hours")),
+          }),
+        );
+      }}
+    >
+      <input
+        name="title"
+        required
+        pattern=".*\S.*"
+        defaultValue={game.title}
+        aria-label={`New title for ${game.title}`}
+        className={`${field} min-w-0 flex-1 basis-32 py-1`}
+      />
+      <input
+        name="hours"
+        type="number"
+        required
+        min={0.1}
+        step="any"
+        defaultValue={game.hours}
+        aria-label={`New hours for ${game.title}`}
+        className={`${field} w-24 py-1`}
+      />
+      <button className={quiet}>Save</button>
+    </form>
   );
 }

@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from "@testing-library/react";
-import { expect, test } from "vitest";
+import { expect, test, vi } from "vitest";
 import { parseLibrary } from "@/lib/games";
 import { RECOVERY_KEY, STORAGE_KEY } from "@/lib/library-store";
 import LibraryPage from "./page";
@@ -62,4 +62,37 @@ test("saves mood and sitting length tags", () => {
   expect(
     parseLibrary(window.localStorage.getItem(STORAGE_KEY)!)[0],
   ).toMatchObject({ moods: ["story"], session: 30 });
+});
+
+const saved = () => parseLibrary(window.localStorage.getItem(STORAGE_KEY)!);
+
+test("edits a game's title and hours", () => {
+  render(<LibraryPage />);
+  add("Celest", "8");
+
+  fireEvent.change(screen.getByLabelText("New title for Celest"), {
+    target: { value: "Celeste" },
+  });
+  fireEvent.change(screen.getByLabelText("New hours for Celest"), {
+    target: { value: "9" },
+  });
+  fireEvent.click(screen.getByRole("button", { name: "Save" }));
+
+  expect(saved()[0]).toMatchObject({ title: "Celeste", hours: 9 });
+  expect(screen.getByLabelText("Status of Celeste")).toBeDefined();
+});
+
+test.each([
+  { confirmed: true, left: 0 },
+  { confirmed: false, left: 1 },
+])("deleting asks first (confirmed: $confirmed)", ({ confirmed, left }) => {
+  const confirm = vi.spyOn(window, "confirm").mockReturnValue(confirmed);
+  render(<LibraryPage />);
+  add("Celeste", "8");
+
+  fireEvent.click(screen.getByRole("button", { name: "Delete Celeste" }));
+
+  expect(confirm).toHaveBeenCalledWith("Delete Celeste from your library?");
+  expect(saved()).toHaveLength(left);
+  confirm.mockRestore();
 });

@@ -11,7 +11,7 @@ the time and mood they have right now. It should be useful even for one person.
 ### Milestone 1: track games (stored in the browser, no accounts)
 
 1. Add a game by title and estimated hours (S)
-2. Set its status: backlog, playing, finished or dropped (S)
+2. Set its status (backlog, playing, finished or dropped), edit it or delete it (S)
 3. List, filter and sort games (S)
 4. Export and import data as a file (S)
 

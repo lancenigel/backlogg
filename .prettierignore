@@ -1,0 +1,8 @@
+.next/
+out/
+build/
+coverage/
+pnpm-lock.yaml
+next-env.d.ts
+# Contains blocks that `next dev` rewrites
+AGENTS.md

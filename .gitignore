@@ -1,0 +1,35 @@
+# dependencies
+node_modules/
+/.pnp
+.pnp.*
+
+# build output
+/.next/
+/out/
+/build/
+
+# testing
+/coverage/
+
+# env files
+.env
+.env.*
+!.env.example
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+.pnpm-debug.log*
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# local Claude Code settings
+.claude/settings.local.json

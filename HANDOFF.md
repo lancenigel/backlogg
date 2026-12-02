@@ -11,7 +11,15 @@ Build backlogg, a video game backlog that answers "what do I play next?".
 
 ## In progress (exact state, branch, failing tests)
 
-Main-screen prototype on `prototype/main-screen`. No layout chosen yet.
+Main-screen prototype committed on `prototype/main-screen`; format check, lint, test,
+type check and build passed there. No layout chosen yet. Nothing from this session's
+branches has been pushed.
+
+To view: `git switch prototype/main-screen && pnpm run dev`, then open
+`/?variant=A`, `B` or `C`. Data is sample data and resets on reload.
+
+Observed at phone width: A shows the top pick right away; B puts picks below the
+table; C stacks columns, so highlighted picks can sit far down the page.
 
 ## Next steps (ordered)
 

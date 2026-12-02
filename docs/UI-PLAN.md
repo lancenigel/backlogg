@@ -9,12 +9,13 @@
 
 ## Screens
 
-| Screen      | Purpose                                        | Milestone |
-| ----------- | ---------------------------------------------- | --------- |
-| Main        | Choose a game or see the library (layout TBD)  | 1–2       |
-| Add game    | Title and hours; later mood and session length | 1–2       |
-| Game detail | Edit status and tags                           | 1–2       |
-| Settings    | Export and import data; later Steam import     | 1, 3      |
+| Screen  | Route      | Purpose                                               | Milestone |
+| ------- | ---------- | ----------------------------------------------------- | --------- |
+| Pick    | `/`        | Choose time and mood, get suggestions                 | 2         |
+| Library | `/library` | Add, filter, sort, set status and tags; export/import | 1–2       |
+
+Tags are edited inside the library table; there is no separate game detail page yet.
+Steam import (Milestone 3) will need its own screen.
 
 ## Main flow
 
@@ -22,17 +23,14 @@
 2. Get up to 3 suggestions with reasons.
 3. Start one (status becomes playing) or say "Not tonight".
 
-## Prototype question
+## Prototype result
 
-What should the main screen look like? Three variants are compared on a throwaway
-branch (`prototype/main-screen`):
-
-- **A, Tonight:** picking comes first; the library is secondary.
-- **B, Library:** a filterable list comes first; picking sits beside it.
-- **C, Board:** one column per status; picking highlights cards.
-
-The winner gets rebuilt properly, with tests, on a `feat/` branch.
+Question: what should the main screen look like? Three variants were compared on
+`prototype/main-screen`: A (Tonight, picking first), B (Library, list first) and
+C (Board, one column per status).
 
 ## Verdict
 
-Not decided yet.
+A mix: A is the main screen and B's table becomes a separate Library page. C is
+dropped. On a phone, A shows the top pick immediately, while B and C push picks
+further down the page.
